@@ -5,7 +5,7 @@
 
 export const config = {
   // Paste your Google Apps Script Web App URL here after deploying Code.gs
-  APPS_SCRIPT_URL: 'https://script.google.com/a/macros/jeremytzq.com/s/AKfycbym-w9f1DgWM2JagVgntIIACLiqIcSrGTaGxH8q7WsEmuet0oAQniRRdIUjs-g8L676Yw/exec',
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbym-w9f1DgWM2JagVgntIIACLiqIcSrGTaGxH8q7WsEmuet0oAQniRRdIUjs-g8L676Yw/exec',
 
   // Your display name shown in the app
   AGENT_NAME: 'Jay Tan',
