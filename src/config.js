@@ -5,16 +5,16 @@
 
 export const config = {
   // Paste your Google Apps Script Web App URL here after deploying Code.gs
-  APPS_SCRIPT_URL: '',
+  APPS_SCRIPT_URL: 'https://script.google.com/a/macros/jeremytzq.com/s/AKfycbym-w9f1DgWM2JagVgntIIACLiqIcSrGTaGxH8q7WsEmuet0oAQniRRdIUjs-g8L676Yw/exec',
 
   // Your display name shown in the app
-  AGENT_NAME: 'Your Name',
+  AGENT_NAME: 'Jay Tan',
 
   // Your agency name
   AGENCY_NAME: 'PropNex Realty',
 
   // Your WhatsApp number — country code + number, no + or spaces (e.g. 6591234567)
-  AGENT_PHONE: '',
+  AGENT_PHONE: '6592302117 ',
 
   // App accent colour (hex). Default: amber
   ACCENT_COLOR: '#E88C30',
