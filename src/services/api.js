@@ -43,7 +43,9 @@ export function cacheClients(clients) {
 
 export function getCachedClients() {
   try {
-    return JSON.parse(localStorage.getItem('crm_clients_cache') || '[]')
+    const clients = JSON.parse(localStorage.getItem('crm_clients_cache') || '[]')
+    // Normalize IDs to strings — Google Sheets stores numeric timestamps as numbers
+    return clients.map(c => ({ ...c, id: String(c.id) }))
   } catch {
     return []
   }

@@ -18,10 +18,12 @@ function reducer(state, action) {
     case 'UPDATE_CLIENT':
       return {
         ...state,
-        clients: state.clients.map(c => c.id === action.payload.id ? action.payload : c),
+        clients: state.clients.map(c =>
+          String(c.id) === String(action.payload.id) ? action.payload : c
+        ),
       }
     case 'DELETE_CLIENT':
-      return { ...state, clients: state.clients.filter(c => c.id !== action.payload) }
+      return { ...state, clients: state.clients.filter(c => String(c.id) !== String(action.payload)) }
     default:
       return state
   }

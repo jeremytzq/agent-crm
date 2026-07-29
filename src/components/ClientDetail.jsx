@@ -9,7 +9,7 @@ export function ClientDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { clients, editClient, removeClient } = useClients()
-  const client = clients.find(c => c.id === id)
+  const client = clients.find(c => String(c.id) === id)
 
   const [editing, setEditing] = useState(false)
   const [form, setForm] = useState({})
