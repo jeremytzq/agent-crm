@@ -14,6 +14,7 @@ export function ClientDetail() {
   const [editing, setEditing] = useState(false)
   const [form, setForm] = useState({})
   const [saving, setSaving] = useState(false)
+  const [saveError, setSaveError] = useState('')
   const [showTemplates, setShowTemplates] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
 
@@ -32,12 +33,21 @@ export function ClientDetail() {
 
   async function save() {
     setSaving(true)
+    setSaveError('')
     try {
       await editClient(id, { ...form, updatedAt: new Date().toISOString() })
       setEditing(false)
+    } catch (e) {
+      setSaveError(e.message || 'Save failed. Please try again.')
     } finally {
       setSaving(false)
     }
+  }
+
+  function cancelEdit() {
+    setForm({ ...client })
+    setEditing(false)
+    setSaveError('')
   }
 
   async function handleDelete() {
@@ -63,15 +73,34 @@ export function ClientDetail() {
           <div style={{ fontWeight: 700, fontSize: 18 }}>{client.name}</div>
           <GradeTag grade={client.grade} />
         </div>
-        <button
-          onClick={() => { if (editing) save(); else setEditing(true) }}
-          className="btn btn-ghost"
-          style={{ padding: '8px 16px', fontSize: 13 }}
-          disabled={saving}
-        >
-          {saving ? '…' : editing ? 'Save' : 'Edit'}
-        </button>
+        <div style={{ display: 'flex', gap: 8 }}>
+          {editing && (
+            <button
+              onClick={cancelEdit}
+              className="btn btn-ghost"
+              style={{ padding: '8px 12px', fontSize: 13, color: 'var(--muted)' }}
+              disabled={saving}
+            >
+              Cancel
+            </button>
+          )}
+          <button
+            onClick={() => { if (editing) save(); else setEditing(true) }}
+            className="btn btn-ghost"
+            style={{ padding: '8px 16px', fontSize: 13 }}
+            disabled={saving}
+          >
+            {saving ? '…' : editing ? 'Save' : 'Edit'}
+          </button>
+        </div>
       </div>
+
+      {/* Save error */}
+      {saveError && (
+        <div style={{ margin: '10px 20px 0', padding: '10px 14px', background: '#FF4D4F22', border: '1px solid #FF4D4F', borderRadius: 8, color: '#FF4D4F', fontSize: 13 }}>
+          {saveError}
+        </div>
+      )}
 
       <div style={{ padding: '20px 20px 0' }}>
 

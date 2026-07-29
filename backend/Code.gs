@@ -36,6 +36,8 @@ function getSheet() {
 function rowToClient(row) {
   const obj = {}
   Object.entries(COLS).forEach(([key, idx]) => { obj[key] = row[idx] || '' })
+  // Ensure id is always a string
+  obj.id = String(obj.id)
   return obj
 }
 
@@ -56,7 +58,7 @@ function doGet(e) {
   if (action === 'getOne') {
     const sheet = getSheet()
     const rows = sheet.getDataRange().getValues().slice(1)
-    const row = rows.find(r => r[COLS.id] === e.parameter.id)
+    const row = rows.find(r => String(r[COLS.id]) === e.parameter.id)
     if (!row) return json({ error: 'Not found' })
     return json({ client: rowToClient(row) })
   }
@@ -88,7 +90,7 @@ function doGet(e) {
     const updates = JSON.parse(e.parameter.data || '{}')
     const sheet = getSheet()
     const data = sheet.getDataRange().getValues()
-    const rowIdx = data.slice(1).findIndex(r => r[COLS.id] === id)
+    const rowIdx = data.slice(1).findIndex(r => String(r[COLS.id]) === id)
     if (rowIdx === -1) return json({ error: 'Not found' })
 
     const existing = rowToClient(data[rowIdx + 1])
@@ -101,7 +103,7 @@ function doGet(e) {
     const id = e.parameter.id
     const sheet = getSheet()
     const data = sheet.getDataRange().getValues()
-    const rowIdx = data.slice(1).findIndex(r => r[COLS.id] === id)
+    const rowIdx = data.slice(1).findIndex(r => String(r[COLS.id]) === id)
     if (rowIdx === -1) return json({ error: 'Not found' })
     sheet.deleteRow(rowIdx + 2)
     return json({ success: true })
