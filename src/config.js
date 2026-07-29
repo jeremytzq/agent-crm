@@ -47,6 +47,6 @@ export const SOURCE_OPTIONS = [
 
 // Property interest options
 export const PROPERTY_OPTIONS = [
-  'HDB Resale', 'HDB BTO', 'Private Condo', 'Landed',
+  'HDB Resale', 'HDB BTO', 'Executive Condo (EC)', 'Private Condo', 'Landed',
   'Industrial B1', 'Industrial B2', 'Commercial', 'Not sure yet',
 ]
